@@ -1,0 +1,41 @@
+/* Sumber: desain kaspop/kaspop_design_system.md */
+:root {
+    --color-sunshine-yellow: #ffde42;
+    --color-halftone-gold: #f5c71a;
+    --color-cobalt-blue: #1e44a8;
+    --color-cream-surface: #faf0ea;
+    --color-pure-white: #ffffff;
+    --color-jet-black: #111111;
+    --color-neon-lime: #94e82c;
+    --color-primary-light: #5171d6;
+    --color-primary-soft: #8ea7ff;
+    --color-primary-pale: #dce1ff;
+    --color-cream-hover: #eae1db;
+    --color-text-muted: #342f2c;
+    --color-error: #ba1a1a;
+
+    --font-headline: 'Space Grotesk', sans-serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-section: 40px;
+
+    --radius-sm: 6px;
+    --radius: 12px;
+    --radius-md: 16px;
+    --radius-lg: 20px;
+    --radius-full: 9999px;
+
+    --border: 3px solid var(--color-jet-black);
+    --border-sm: 2.5px solid var(--color-jet-black);
+    --shadow: 6px 6px 0 var(--color-jet-black);
+    --shadow-sm: 4px 4px 0 var(--color-jet-black);
+    --shadow-pressed: 2px 2px 0 var(--color-jet-black);
+
+    --transition-state: 100ms ease-out;
+}

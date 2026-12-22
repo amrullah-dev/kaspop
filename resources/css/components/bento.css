@@ -1,0 +1,21 @@
+.bento {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: var(--space-lg);
+}
+
+.bento > * {
+    min-width: 0;
+}
+
+@media (max-width: 899px) {
+    .bento {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 767px) {
+    .bento {
+        gap: var(--space-md);
+    }
+}

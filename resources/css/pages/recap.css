@@ -1,0 +1,215 @@
+/* Tiga kartu ringkasan */
+.summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-lg);
+}
+
+.summary__card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-md);
+}
+
+.summary__card--net {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Teks berada di atas maskot supaya angka panjang tetap terbaca. */
+.summary__card--net > :not(.summary__mascot) {
+    position: relative;
+}
+
+.summary__mascot {
+    position: absolute;
+    right: 8px;
+    bottom: -12px;
+    height: 100px;
+}
+
+.summary__heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xs) var(--space-sm);
+}
+
+.summary__label {
+    font: 700 16px/22px var(--font-headline);
+}
+
+.summary__value {
+    font: 700 32px/40px var(--font-mono);
+    letter-spacing: -1px;
+    overflow-wrap: anywhere;
+}
+
+.summary__note {
+    font: 600 12px/16px var(--font-body);
+}
+
+/* Donut */
+.breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+}
+
+.breakdown__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+}
+
+.breakdown__body {
+    display: grid;
+    flex: 1;
+    grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-lg);
+}
+
+.donut {
+    position: relative;
+    width: 100%;
+    max-width: 260px;
+    margin-inline: auto;
+}
+
+.donut svg {
+    display: block;
+    width: 100%;
+}
+
+.donut__slice {
+    stroke: var(--color-jet-black);
+    stroke-width: 3px;
+    stroke-linejoin: round;
+}
+
+.donut__label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.breakdown__swatch {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--color-jet-black);
+    border-radius: 4px;
+}
+
+/* Urutan warna sama untuk potongan donut dan daftarnya. */
+.donut__slice,
+.breakdown__list .breakdown__swatch {
+    fill: var(--slice-color);
+    background: var(--slice-color);
+}
+
+.donut__slice:nth-child(6n + 1),
+.breakdown__list > :nth-child(6n + 1) {
+    --slice-color: var(--color-cobalt-blue);
+}
+
+.donut__slice:nth-child(6n + 2),
+.breakdown__list > :nth-child(6n + 2) {
+    --slice-color: var(--color-sunshine-yellow);
+}
+
+.donut__slice:nth-child(6n + 3),
+.breakdown__list > :nth-child(6n + 3) {
+    --slice-color: var(--color-neon-lime);
+}
+
+.donut__slice:nth-child(6n + 4),
+.breakdown__list > :nth-child(6n + 4) {
+    --slice-color: var(--color-primary-soft);
+}
+
+.donut__slice:nth-child(6n + 5),
+.breakdown__list > :nth-child(6n + 5) {
+    --slice-color: var(--color-pure-white);
+}
+
+.donut__slice:nth-child(6n),
+.breakdown__list > :nth-child(6n) {
+    --slice-color: var(--color-text-muted);
+}
+
+/* Perbandingan bulan lalu */
+.comparison {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-lg);
+}
+
+.comparison__heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xs) var(--space-sm);
+    margin-bottom: var(--space-sm);
+}
+
+.comparison__totals {
+    display: grid;
+    gap: var(--space-sm);
+    margin: 0;
+    padding: var(--space-md);
+    border: 2px solid var(--color-jet-black);
+    border-radius: var(--radius);
+    background: var(--color-cream-surface);
+}
+
+.comparison__totals div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 var(--space-sm);
+}
+
+.comparison__totals dt {
+    font: 600 12px/16px var(--font-body);
+}
+
+.comparison__totals dd {
+    margin: 0;
+    font: 600 13px/18px var(--font-mono);
+}
+
+.comparison__totals .comparison__current {
+    color: var(--color-cobalt-blue);
+    font: 700 15px/20px var(--font-mono);
+}
+
+@media (max-width: 899px) {
+    .summary {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+    }
+}
+
+@media (max-width: 599px) {
+    .breakdown__body {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .summary__value {
+        font-size: 28px;
+        line-height: 34px;
+    }
+}

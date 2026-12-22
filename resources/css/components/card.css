@@ -1,0 +1,154 @@
+.card,
+.window {
+    border: var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow);
+}
+
+.card {
+    padding: var(--space-lg);
+    background: var(--color-cream-surface);
+}
+
+.card--blue {
+    color: var(--color-pure-white);
+    background: var(--color-cobalt-blue);
+}
+
+.card--white {
+    background: var(--color-pure-white);
+}
+
+.card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+}
+
+.window {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--color-pure-white);
+}
+
+.window__bar {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px var(--space-md);
+    border-bottom: var(--border);
+    background: var(--color-sunshine-yellow);
+    font: 700 12px/20px var(--font-mono);
+    letter-spacing: 0.4px;
+}
+
+.window__action,
+.window__close {
+    padding: 0 8px;
+    border: 2px solid var(--color-jet-black);
+    border-radius: var(--radius-sm);
+    background: var(--color-pure-white);
+}
+
+.window__action:hover,
+.window__close:hover {
+    background: var(--color-cream-hover);
+}
+
+.window__body {
+    padding: var(--space-lg);
+}
+
+.avatar {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 4px;
+    overflow: hidden;
+    border: 2px solid var(--color-jet-black);
+    border-radius: 50%;
+    background: var(--color-pure-white);
+}
+
+.avatar--yellow {
+    background: var(--color-sunshine-yellow);
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.sticker {
+    pointer-events: none;
+    user-select: none;
+    filter: drop-shadow(2px 0 0 var(--color-cream-surface)) drop-shadow(-2px 0 0 var(--color-cream-surface))
+        drop-shadow(0 2px 0 var(--color-cream-surface)) drop-shadow(0 -2px 0 var(--color-cream-surface))
+        drop-shadow(4px 4px 0 var(--color-jet-black));
+}
+
+.empty {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    padding: var(--space-lg);
+    text-align: center;
+}
+
+.empty--panel {
+    border: 2px solid var(--color-jet-black);
+    border-radius: var(--radius-md);
+    background: var(--color-pure-white);
+}
+
+.empty__mascot {
+    height: 110px;
+}
+
+.empty__title {
+    font: 700 16px/22px var(--font-headline);
+}
+
+/* Daftar kategori, dipakai Dashboard dan Rekap. */
+.categories__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.categories__item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: 12px;
+    border: 2px solid var(--color-jet-black);
+    border-radius: var(--radius);
+    background: var(--color-pure-white);
+}
+
+.categories__item .mono {
+    white-space: nowrap;
+}
+
+.categories__name {
+    flex: 1;
+    min-width: 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 767px) {
+    .window__body {
+        padding: var(--space-md);
+    }
+}

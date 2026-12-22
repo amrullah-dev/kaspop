@@ -1,0 +1,26 @@
+/* Titik acuan untuk animasi di resources/js/animations. */
+.donut__slice {
+    transform-origin: 140px 140px;
+}
+
+.segments__item {
+    transform-origin: bottom;
+}
+
+.sticker[data-mascot-idle] {
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.coin {
+    position: absolute;
+    z-index: 1;
+    top: 60px;
+    right: 80px;
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--color-jet-black);
+    border-radius: 50%;
+    background: var(--color-sunshine-yellow);
+    pointer-events: none;
+}

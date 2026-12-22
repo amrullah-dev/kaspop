@@ -1,0 +1,193 @@
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+}
+
+.brand,
+.search,
+.month {
+    display: flex;
+    align-items: center;
+    border: var(--border-sm);
+    border-radius: var(--radius-full);
+    background: var(--color-pure-white);
+    box-shadow: var(--shadow-sm);
+}
+
+.brand {
+    gap: var(--space-md);
+    padding: 9px 16px;
+    font: 700 20px/26px var(--font-headline);
+    text-decoration: none;
+}
+
+.brand__dots {
+    display: flex;
+    gap: 6px;
+}
+
+.brand__dots i {
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--color-jet-black);
+    border-radius: 50%;
+}
+
+.brand__dots i:last-child {
+    background: var(--color-cobalt-blue);
+}
+
+.search {
+    flex: 1;
+    max-width: 448px;
+    padding: 5px 5px 5px 16px;
+}
+
+.search:focus-within {
+    border-color: var(--color-cobalt-blue);
+}
+
+.search__input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+}
+
+.search__button {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 2px solid var(--color-jet-black);
+    border-radius: 50%;
+    color: var(--color-pure-white);
+    background: var(--color-cobalt-blue);
+}
+
+.search__button:hover {
+    background: var(--color-primary-light);
+}
+
+.month {
+    gap: var(--space-sm);
+    padding: 7px 12px;
+    background: var(--color-cream-surface);
+}
+
+.month__label {
+    min-width: 112px;
+    font: 700 12px/16px var(--font-mono);
+    text-align: center;
+    white-space: nowrap;
+}
+
+.month__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    text-decoration: none;
+}
+
+a.month__link:hover {
+    background: var(--color-sunshine-yellow);
+}
+
+.month__link--disabled {
+    opacity: 0.3;
+}
+
+/* Navigasi halaman */
+.site-nav {
+    display: flex;
+    gap: var(--space-xs);
+    padding: 5px;
+    border: var(--border-sm);
+    border-radius: var(--radius-full);
+    background: var(--color-pure-white);
+    box-shadow: var(--shadow-sm);
+}
+
+.site-nav__link {
+    padding: 7px 14px;
+    border: 2px solid transparent;
+    border-radius: var(--radius-full);
+    font: 700 14px/18px var(--font-headline);
+    text-align: center;
+    text-decoration: none;
+}
+
+.site-nav__link:hover {
+    background: var(--color-sunshine-yellow);
+}
+
+.site-nav__link--active,
+.site-nav__link--active:hover {
+    border-color: var(--color-jet-black);
+    color: var(--color-pure-white);
+    background: var(--color-cobalt-blue);
+}
+
+@media (max-width: 1239px) {
+    .topbar {
+        flex-wrap: wrap;
+    }
+
+    .search {
+        flex-basis: 100%;
+        order: 1;
+        max-width: none;
+    }
+
+    .topbar__action {
+        flex-basis: 100%;
+        order: 2;
+    }
+}
+
+@media (max-width: 767px) {
+    .topbar {
+        gap: 12px var(--space-sm);
+    }
+
+    .brand {
+        gap: var(--space-sm);
+        padding: 7px 14px;
+    }
+
+    .brand__dots {
+        gap: 4px;
+    }
+
+    .brand__dots i {
+        width: 10px;
+        height: 10px;
+    }
+
+    .month {
+        gap: var(--space-xs);
+        padding: 7px 8px;
+    }
+
+    .month__label {
+        min-width: 0;
+    }
+
+    .site-nav {
+        flex-basis: 100%;
+        order: 1;
+    }
+
+    .site-nav__link {
+        flex: 1;
+    }
+}

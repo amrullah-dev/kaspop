@@ -1,0 +1,59 @@
+.dialog {
+    width: min(576px, calc(100vw - 32px));
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    color: var(--color-jet-black);
+    background: transparent;
+}
+
+.dialog--small {
+    width: min(440px, calc(100vw - 32px));
+}
+
+.dialog::backdrop {
+    background: rgb(17 17 17 / 55%);
+}
+
+.window--dialog {
+    max-height: calc(100dvh - 48px);
+    background: var(--color-cream-surface);
+}
+
+.window--dialog .window__body {
+    overflow-y: auto;
+}
+
+/* Berdiri di samping jendela supaya tidak menutupi tombol tutup. */
+.dialog__mascot {
+    position: absolute;
+    top: 0;
+    left: calc(100% + 16px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-sm);
+    width: 130px;
+}
+
+.dialog__mascot img {
+    height: 187px;
+}
+
+.dialog__speech {
+    padding: 4px 12px;
+    border: 2px solid var(--color-jet-black);
+    border-radius: var(--radius);
+    background: var(--color-pure-white);
+    box-shadow: var(--shadow-sm);
+    font: 700 12px/16px var(--font-mono);
+    text-align: center;
+}
+
+@media (max-width: 899px) {
+    .dialog__mascot {
+        display: none;
+    }
+}

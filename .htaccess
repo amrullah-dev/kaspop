@@ -1,0 +1,3 @@
+# Folder ini berada di dalam htdocs. Tolak semua akses lewat Apache supaya
+# .env dan kode tidak ikut tersaji. Jalankan aplikasi dengan `php artisan serve`.
+Require all denied

@@ -1,0 +1,433 @@
+/* Selisih bulan ini */
+.balance {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-lg);
+    padding: var(--space-xl) 176px var(--space-xl) var(--space-xl);
+}
+
+.balance__mascot {
+    position: absolute;
+    top: -20px;
+    right: 4px;
+    height: 202px;
+}
+
+.balance__heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-sm);
+}
+
+.balance__label {
+    font: 700 16px/22px var(--font-headline);
+}
+
+.balance__amount {
+    font: 700 44px/52px var(--font-mono);
+    letter-spacing: -1px;
+    overflow-wrap: anywhere;
+}
+
+.balance__flows {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm) var(--space-md);
+}
+
+.flow {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: 7px 16px;
+    border: 2px solid var(--color-jet-black);
+    border-radius: var(--radius-full);
+    color: var(--color-jet-black);
+    background: var(--color-pure-white);
+    font: 600 13px/18px var(--font-mono);
+}
+
+.flow--yellow {
+    background: var(--color-sunshine-yellow);
+}
+
+/* Budget */
+.budget__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-lg);
+}
+
+.budget__heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-xs) var(--space-sm);
+    margin-bottom: var(--space-xs);
+}
+
+.budget__remaining {
+    font: 600 13px/18px var(--font-mono);
+}
+
+.budget__remaining--over {
+    color: var(--color-error);
+}
+
+/* Grafik mingguan */
+.chart {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+}
+
+.chart__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+}
+
+.chart__legend,
+.chart__legend span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font: 600 12px/16px var(--font-body);
+}
+
+.chart__legend {
+    gap: var(--space-md);
+}
+
+.swatch {
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--color-jet-black);
+    border-radius: 4px;
+}
+
+.swatch--income {
+    background: var(--color-cobalt-blue);
+}
+
+.swatch--expense {
+    background: var(--color-sunshine-yellow);
+}
+
+.chart__body {
+    display: grid;
+    flex: 1;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: minmax(208px, 1fr) auto;
+    gap: var(--space-sm) var(--space-md);
+    font: 600 13px/18px var(--font-mono);
+}
+
+/* Margin negatif menengahkan label tepat di garis grid. */
+.chart__ticks {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin-block: -9px;
+    text-align: right;
+}
+
+.chart__plot {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: var(--border-sm);
+    border-left: var(--border-sm);
+    background-image: repeating-linear-gradient(to right, rgb(17 17 17 / 25%) 0 4px, transparent 4px 8px),
+        repeating-linear-gradient(to right, rgb(17 17 17 / 25%) 0 4px, transparent 4px 8px),
+        repeating-linear-gradient(to right, rgb(17 17 17 / 25%) 0 4px, transparent 4px 8px);
+    background-repeat: no-repeat;
+    background-position: 0 0, 0 33.33%, 0 66.67%;
+    background-size: 100% 1px;
+}
+
+.chart__week {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+}
+
+.bar {
+    width: 40px;
+    height: 100%;
+}
+
+.bar rect {
+    x: 1px;
+    width: calc(100% - 2px);
+    stroke: var(--color-jet-black);
+    stroke-width: 2px;
+}
+
+.bar--income rect {
+    fill: var(--color-cobalt-blue);
+}
+
+.bar--expense rect {
+    fill: var(--color-sunshine-yellow);
+}
+
+.chart__labels {
+    display: grid;
+    grid-column: 2;
+    grid-template-columns: repeat(4, 1fr);
+    text-align: center;
+}
+
+.chart__label-short {
+    display: none;
+}
+
+/* Kategori teratas */
+.categories {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.categories__item:first-child .badge {
+    background: var(--color-sunshine-yellow);
+}
+
+.categories__item:nth-child(2) .tile {
+    background: var(--color-primary-pale);
+}
+
+.categories__item:nth-child(3) .tile {
+    background: var(--color-neon-lime);
+}
+
+.categories__item:nth-child(4) .tile {
+    background: var(--color-cream-hover);
+}
+
+/* Riwayat transaksi */
+.history {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    scroll-margin-top: var(--space-md);
+}
+
+.history__header,
+.history__title,
+.history__filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.history__header {
+    justify-content: space-between;
+}
+
+.table-frame {
+    overflow: hidden;
+    border: var(--border-sm);
+    border-radius: var(--radius-md);
+    background: var(--color-pure-white);
+}
+
+.transactions {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.transactions th {
+    padding: 14px 16px;
+    background: var(--color-sunshine-yellow);
+    font: 700 14px/18px var(--font-headline);
+}
+
+.transactions td {
+    padding: 14px 16px;
+}
+
+.transactions tbody tr {
+    border-top: 2px solid var(--color-jet-black);
+}
+
+.transactions tbody tr:hover {
+    background: var(--color-cream-surface);
+}
+
+.transactions__name {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.transactions__note {
+    display: block;
+    color: var(--color-text-muted);
+    font-size: 12px;
+    line-height: 16px;
+}
+
+.transactions__date {
+    font: 600 13px/18px var(--font-mono);
+    white-space: nowrap;
+}
+
+.transactions .transactions__amount,
+.transactions .transactions__actions {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.transactions__actions .icon-button + .icon-button {
+    margin-left: var(--space-xs);
+}
+
+.tag,
+.amount {
+    display: inline-block;
+    border: 2px solid var(--color-jet-black);
+    border-radius: var(--radius-full);
+}
+
+.tag {
+    padding: 3px 12px;
+    background: var(--color-cream-surface);
+    font: 600 12px/16px var(--font-body);
+}
+
+.tag--income {
+    background: var(--color-primary-pale);
+}
+
+.amount {
+    padding: 4px 12px;
+    background: var(--color-sunshine-yellow);
+    font: 700 15px/20px var(--font-mono);
+}
+
+.amount--income {
+    background: var(--color-neon-lime);
+}
+
+@media (max-width: 767px) {
+    .balance {
+        gap: var(--space-md);
+        padding: var(--space-lg);
+    }
+
+    .balance__main {
+        padding-right: 80px;
+    }
+
+    .balance__mascot {
+        top: -16px;
+        right: -4px;
+        height: 135px;
+    }
+
+    .balance__amount {
+        font-size: 30px;
+        line-height: 38px;
+    }
+
+    .balance__flows {
+        flex-direction: column;
+    }
+
+    .chart__week {
+        gap: 4px;
+    }
+
+    .bar {
+        width: 20px;
+    }
+
+    .chart__label-long {
+        display: none;
+    }
+
+    .chart__label-short {
+        display: inline;
+    }
+
+    /* Tabel menjadi daftar kartu. */
+    .table-frame {
+        overflow: visible;
+        border: 0;
+        background: transparent;
+    }
+
+    .transactions,
+    .transactions tbody {
+        display: block;
+    }
+
+    .transactions thead {
+        display: none;
+    }
+
+    .transactions tbody {
+        display: grid;
+        gap: var(--space-sm);
+    }
+
+    .transactions tbody tr {
+        display: grid;
+        grid-template-areas:
+            'name amount'
+            'date date'
+            'category actions';
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: var(--space-xs) var(--space-sm);
+        padding: 14px;
+        border: 2px solid var(--color-jet-black);
+        border-radius: var(--radius);
+        background: var(--color-pure-white);
+    }
+
+    .transactions td {
+        padding: 0;
+    }
+
+    .transactions__name {
+        grid-area: name;
+    }
+
+    .transactions__date {
+        grid-area: date;
+        padding-bottom: var(--space-xs);
+    }
+
+    .transactions__category {
+        grid-area: category;
+    }
+
+    .transactions .transactions__amount {
+        grid-area: amount;
+    }
+
+    .transactions .transactions__actions {
+        grid-area: actions;
+    }
+
+    .amount {
+        padding: 3px 10px;
+        font-size: 13px;
+        line-height: 18px;
+    }
+}
